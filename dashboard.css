@@ -1,0 +1,74 @@
+/* =====================================
+📊 SMARTBLUE DASHBOARD SYSTEM
+===================================== */
+
+/* LAYOUT */
+body {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  color: var(--primary);
+}
+
+/* MENU */
+.menu {
+  padding: 12px;
+  margin: 8px 0;
+  background: var(--panel-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu:hover {
+  background: #475569;
+}
+
+/* MAIN */
+.main {
+  margin-left: 260px;
+  padding: 20px;
+  width: calc(100% - 260px);
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* CARDS */
+.card {
+  background: var(--panel);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* ALERTS */
+.alert {
+  background: var(--danger);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+}

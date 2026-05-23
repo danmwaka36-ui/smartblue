@@ -1,0 +1,27 @@
+/* =====================================
+📱 SMARTBLUE RESPONSIVE SYSTEM
+===================================== */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  body {
+    flex-direction: column;
+  }
+
+  .menu {
+    display: inline-block;
+    margin: 5px;
+  }
+
+}

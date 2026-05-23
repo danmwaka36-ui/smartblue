@@ -1,0 +1,36 @@
+/* =====================================
+🌊 SMARTBLUE GLOBAL STYLE SYSTEM
+===================================== */
+
+:root {
+
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-light: #334155;
+
+  --primary: #38bdf8;
+  --accent: #0ea5e9;
+
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+
+  --text: #ffffff;
+  --muted: #94a3b8;
+
+  --border: #334155;
+
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}

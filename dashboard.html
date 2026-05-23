@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBlue Control Center</title>
+
+<!-- Leaflet (GIS ENGINE READY) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+body{
+margin:0;
+display:flex;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:260px;
+height:100vh;
+background:#1e293b;
+padding:20px;
+position:fixed;
+overflow-y:auto;
+}
+
+.sidebar h2{
+color:#38bdf8;
+}
+
+/* MENU */
+.menu{
+padding:12px;
+margin:8px 0;
+background:#334155;
+border-radius:8px;
+cursor:pointer;
+transition:0.2s;
+font-size:14px;
+}
+
+.menu:hover{
+background:#475569;
+}
+
+/* MAIN */
+.main{
+margin-left:260px;
+padding:20px;
+width:calc(100% - 260px);
+}
+
+/* SECTIONS */
+.section{
+display:none;
+}
+
+.section.active{
+display:block;
+}
+
+/* CARDS */
+.card{
+background:#1e293b;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+/* AI CARDS */
+.ai-card{
+background:#0b3b5a;
+border:1px solid #38bdf8;
+}
+
+/* MAP */
+#mapContainer{
+height:520px;
+width:100%;
+border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+<h2>🌊 SmartBlue</h2>
+
+<div class="menu" onclick="showSection('dashboard')">🏛 Dashboard</div>
+<div class="menu" onclick="showSection('fleet')">🚛 Fleet Control</div>
+<div class="menu" onclick="showSection('waste')">♻ Waste Management</div>
+<div class="menu" onclick="showSection('drainage')">🚰 SmartDrain</div>
+<div class="menu" onclick="showSection('blue')">🌊 Blue Economy</div>
+<div class="menu" onclick="showSection('map')">🗺 GIS Map</div>
+<div class="menu" onclick="showSection('ai')">🤖 AI Command Center</div>
+<div class="menu" onclick="showSection('analytics')">📊 Analytics</div>
+<div class="menu" onclick="showSection('alerts')">🚨 Alerts</div>
+<div class="menu" onclick="showSection('users')">👥 Users / Roles</div>
+
+<div class="menu" onclick="logoutUser()">🚪 Logout</div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section active">
+<h1>🏛 Control Dashboard</h1>
+
+<div class="card">Total Devices: <span id="devices">0</span></div>
+<div class="card">Alerts: <span id="alertCount">0</span></div>
+
+<div class="card ai-card">AI Flood Risk: <span id="floodRisk">LOW</span></div>
+<div class="card ai-card">AI Waste Risk: <span id="wasteRisk">LOW</span></div>
+<div class="card ai-card">AI System Health: <span id="systemHealth">GOOD</span></div>
+<div class="card ai-card">AI Score: <span id="aiRisk">0</span></div>
+</div>
+
+<!-- FLEET -->
+<div id="fleet" class="section">
+<h1>🚛 Fleet Control</h1>
+<div class="card">Truck Routing + Logistics Engine</div>
+</div>
+
+<!-- WASTE -->
+<div id="waste" class="section">
+<h1>♻ Waste Management</h1>
+<div class="card">SmartBins + MRF System Active</div>
+</div>
+
+<!-- DRAINAGE -->
+<div id="drainage" class="section">
+<h1>🚰 SmartDrain System</h1>
+<div class="card">Flood Monitoring + Sensor Network</div>
+</div>
+
+<!-- BLUE ECONOMY -->
+<div id="blue" class="section">
+<h1>🌊 Blue Economy</h1>
+
+<div class="card">Mangroves + Coastal + Carbon System</div>
+
+<div class="card ai-card">Carbon Index: <span id="carbonIndex">0</span></div>
+<div class="card ai-card">Blue Score: <span id="blueScore">0</span></div>
+</div>
+
+<!-- GIS MAP -->
+<div id="map" class="section">
+<h1>🗺 GIS Map</h1>
+
+<div id="mapContainer"></div>
+
+<div class="card">
+Spatial Intelligence Layer (Bins • Drains • Coastal Zones)
+</div>
+</div>
+
+<!-- AI -->
+<div id="ai" class="section">
+<h1>🤖 AI Command Center</h1>
+<div class="card">Real-time Prediction Engine Active</div>
+</div>
+
+<!-- ANALYTICS -->
+<div id="analytics" class="section">
+<h1>📊 Analytics</h1>
+<div class="card">County Performance Dashboard</div>
+</div>
+
+<!-- ALERTS -->
+<div id="alerts" class="section">
+<h1>🚨 Alerts</h1>
+<div class="card">Live Incident Feed</div>
+</div>
+
+<!-- USERS -->
+<div id="users" class="section">
+<h1>👥 Users & Roles</h1>
+<div class="card">Admin • County • Field Officer</div>
+</div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script type="module">
+
+import { protectRoute, logoutUser } from "./js/core/auth.js";
+
+/* SECURITY */
+protectRoute();
+
+/* NAVIGATION */
+function showSection(id){
+
+document.querySelectorAll(".section")
+.forEach(s => s.classList.remove("active"));
+
+document.getElementById(id)?.classList.add("active");
+
+}
+
+/* GLOBAL */
+window.showSection = showSection;
+window.logoutUser = logoutUser;
+
+/* GIS INIT */
+window.addEventListener("DOMContentLoaded", () => {
+
+  console.log("🌊 SmartBlue Booting System...");
+
+  // SmartCity App
+  if (window.SmartBlueApp?.init) {
+    window.SmartBlueApp.init();
+  }
+
+  // GIS Map
+  if (window.SmartCityMap?.init) {
+    setTimeout(() => {
+      SmartCityMap.init();
+    }, 500);
+  }
+
+  console.log("✅ SmartCity Control Center Online");
+
+});
+
+</script>
+
+</body>
+</html>

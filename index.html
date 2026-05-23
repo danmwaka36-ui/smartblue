@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartBlue Login</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+font-family:Arial;
+}
+
+.box{
+width:360px;
+padding:30px;
+background:#1e293b;
+border-radius:12px;
+color:white;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+background:#334155;
+color:white;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#0ea5e9;
+color:white;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:0.6;
+cursor:not-allowed;
+}
+
+.error{
+color:#f87171;
+margin-top:10px;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>SmartBlue Login</h2>
+
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button id="loginBtn">Login</button>
+
+<div class="error" id="error"></div>
+</div>
+
+<script type="module">
+import { loginUser } from "./js/core/auth.js";
+
+const btn = document.getElementById("loginBtn");
+const errorBox = document.getElementById("error");
+
+btn.addEventListener("click", async () => {
+
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+btn.innerText = "Logging in...";
+btn.disabled = true;
+
+await loginUser(email, password, (err) => {
+errorBox.innerText = err;
+btn.innerText = "Login";
+btn.disabled = false;
+});
+
+});
+</script>
+
+</body>
+</html>
