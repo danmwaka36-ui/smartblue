@@ -490,6 +490,270 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SMARTBLUE INTELLIGENCE ECOSYSTEM */}
+      <section className="sb-section sb-ecosystem">
+        <div className="sb-container">
+
+          <div className="sb-section-heading centered">
+            <span className="sb-kicker">
+              THE SMARTBLUE ECOSYSTEM
+            </span>
+
+            <h2>
+              One connected ecosystem.
+              <span> One intelligence layer.</span>
+            </h2>
+
+            <p>
+              SmartBlue connects environmental data, intelligent technologies,
+              specialised solutions and communities into one coordinated
+              environmental intelligence ecosystem.
+            </p>
+          </div>
+
+          <div className="sb-ecosystem-architecture">
+
+            {/* DATA SOURCES */}
+            <div className="sb-ecosystem-layer">
+              <div className="sb-ecosystem-layer-label">
+                <span>01</span>
+                <strong>ENVIRONMENTAL SIGNALS</strong>
+                <small>
+                  Where environmental intelligence begins
+                </small>
+              </div>
+
+              <div className="sb-ecosystem-nodes">
+                <div className="sb-ecosystem-node">
+                  <Satellite size={20} />
+                  <strong>Satellite</strong>
+                  <span>Earth observation</span>
+                </div>
+
+                <div className="sb-ecosystem-node">
+                  <Wifi size={20} />
+                  <strong>IoT Sensors</strong>
+                  <span>Real-time signals</span>
+                </div>
+
+                <div className="sb-ecosystem-node">
+                  <Map size={20} />
+                  <strong>GIS</strong>
+                  <span>Spatial intelligence</span>
+                </div>
+
+                <div className="sb-ecosystem-node">
+                  <Users size={20} />
+                  <strong>Communities</strong>
+                  <span>Local knowledge</span>
+                </div>
+
+                <div className="sb-ecosystem-node">
+                  <Database size={20} />
+                  <strong>Data Systems</strong>
+                  <span>Existing information</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="sb-ecosystem-connector">
+              <span />
+              <small>CONNECT</small>
+              <span />
+            </div>
+
+            {/* INTELLIGENCE CORE */}
+            <div className="sb-ecosystem-core">
+              <div className="sb-core-orbit orbit-one" />
+              <div className="sb-core-orbit orbit-two" />
+
+              <div className="sb-core-center">
+                <BrainCircuit size={32} />
+                <span>SMARTBLUE</span>
+                <strong>INTELLIGENCE CORE</strong>
+                <small>
+                  AI · GIS · Analytics · Prediction
+                </small>
+              </div>
+
+              <div className="sb-core-pill pill-one">
+                <Radar size={15} />
+                Risk Detection
+              </div>
+
+              <div className="sb-core-pill pill-two">
+                <BrainCircuit size={15} />
+                AI Analysis
+              </div>
+
+              <div className="sb-core-pill pill-three">
+                <MapPin size={15} />
+                Spatial Risk
+              </div>
+
+              <div className="sb-core-pill pill-four">
+                <TrendingUp size={15} />
+                Prediction
+              </div>
+            </div>
+
+            <div className="sb-ecosystem-connector">
+              <span />
+              <small>INTELLIGENCE</small>
+              <span />
+            </div>
+
+            {/* MODULES */}
+            <div className="sb-ecosystem-layer">
+              <div className="sb-ecosystem-layer-label">
+                <span>02</span>
+                <strong>SMARTBLUE SOLUTIONS</strong>
+                <small>
+                  Specialised intelligence modules
+                </small>
+              </div>
+
+              <div className="sb-ecosystem-modules">
+
+                <Link
+                  to="/solutions/smartdrain"
+                  className="sb-ecosystem-module"
+                >
+                  <CloudRain size={21} />
+                  <div>
+                    <strong>SmartDrain AI</strong>
+                    <span>
+                      Predictive drainage & flood intelligence
+                    </span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
+
+                <Link
+                  to="/solutions/smartwaste"
+                  className="sb-ecosystem-module"
+                >
+                  <Recycle size={21} />
+                  <div>
+                    <strong>SmartWaste</strong>
+                    <span>
+                      Waste intelligence & circular systems
+                    </span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
+
+                <Link
+                  to="/solutions/blue-economy"
+                  className="sb-ecosystem-module"
+                >
+                  <Waves size={21} />
+                  <div>
+                    <strong>Blue Economy</strong>
+                    <span>
+                      Coastal & marine intelligence
+                    </span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
+
+                <Link
+                  to="/solutions/gis"
+                  className="sb-ecosystem-module"
+                >
+                  <Map size={21} />
+                  <div>
+                    <strong>GIS Intelligence</strong>
+                    <span>
+                      Spatial mapping & environmental assets
+                    </span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
+
+                <Link
+                  to="/intelligence"
+                  className="sb-ecosystem-module"
+                >
+                  <BrainCircuit size={21} />
+                  <div>
+                    <strong>Climate Intelligence</strong>
+                    <span>
+                      AI analytics & environmental forecasting
+                    </span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
+
+              </div>
+            </div>
+
+            <div className="sb-ecosystem-connector">
+              <span />
+              <small>ACT</small>
+              <span />
+            </div>
+
+            {/* ACTION */}
+            <div className="sb-ecosystem-action">
+
+              <div className="sb-action-heading">
+                <span>03</span>
+                <div>
+                  <strong>FROM INTELLIGENCE TO ACTION</strong>
+                  <small>
+                    Turning environmental insight into coordinated decisions
+                  </small>
+                </div>
+              </div>
+
+              <div className="sb-action-grid">
+                <div>
+                  <ShieldCheck size={20} />
+                  <strong>Prioritise</strong>
+                  <span>Identify what needs attention first.</span>
+                </div>
+
+                <div>
+                  <Gauge size={20} />
+                  <strong>Decide</strong>
+                  <span>Support evidence-based decisions.</span>
+                </div>
+
+                <div>
+                  <Users size={20} />
+                  <strong>Coordinate</strong>
+                  <span>Connect institutions and communities.</span>
+                </div>
+
+                <div>
+                  <Zap size={20} />
+                  <strong>Respond</strong>
+                  <span>Move from insight to intervention.</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div className="sb-ecosystem-outcome">
+            <div>
+              <Sparkles size={18} />
+              <span>
+                THE SMARTBLUE DIFFERENCE
+              </span>
+            </div>
+
+            <strong>
+              Don't just collect environmental data.
+              <span> Turn it into intelligence that drives action.</span>
+            </strong>
+          </div>
+
+        </div>
+      </section>
+
       {/* PLATFORM */}
       <section className="sb-section sb-platform">
         <div className="sb-container">
