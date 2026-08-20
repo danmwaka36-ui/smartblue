@@ -16,6 +16,7 @@ import {
 import AppLayout from "./layouts/AppLayout";
 
 import Dashboard from "./pages/dashboard/Dashboard";
+import Workspace from "./pages/platform/Workspace";
 
 import PublicLayout from "./pages/public/PublicLayout";
 import Home from "./pages/public/Home";
@@ -169,6 +170,18 @@ function App() {
               index
               element={<Dashboard />}
             />
+
+            <Route path="/gis" element={<Workspace />} />
+            <Route path="/ai" element={<Workspace />} />
+            <Route path="/alerts" element={<Workspace />} />
+            <Route path="/smartdrain" element={<Workspace />} />
+            <Route path="/smartbins" element={<Workspace />} />
+            <Route path="/biodiversity" element={<Workspace />} />
+            <Route path="/blue-economy" element={<Workspace />} />
+            <Route path="/devices" element={<Workspace />} />
+            <Route path="/analytics" element={<Workspace />} />
+            <Route path="/reports" element={<Workspace />} />
+            <Route path="/settings" element={<Workspace />} />
           </Route>
 
           {/* =========================================

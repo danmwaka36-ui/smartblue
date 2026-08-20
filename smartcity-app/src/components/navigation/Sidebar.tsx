@@ -1,90 +1,63 @@
 import {
-  BarChart3,
-  Droplets,
-  FileText,
-  Gauge,
-  LayoutDashboard,
+  ChevronLeft,
+  ChevronRight,
   LogOut,
-  Map,
-  Recycle,
-  Settings,
-  Waves,
   X,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { signOut } from "../../services/firebase/firebase";
 import { useAuth } from "../../app/providers/AuthProvider";
+import { platformNavigation } from "../../config/platformNavigation";
+import { useState } from "react";
 
 interface SidebarProps {
   onClose?: () => void;
 }
 
-const navigation = [
-  {
-    label: "Dashboard",
-    path: "/dashboard",
-    icon: LayoutDashboard,
-  },
-  {
-    label: "Command Center",
-    path: "/command-center",
-    icon: Gauge,
-  },
-  {
-    label: "GIS & Maps",
-    path: "/gis",
-    icon: Map,
-  },
-  {
-    label: "Drainage",
-    path: "/drainage",
-    icon: Droplets,
-  },
-  {
-    label: "Waste Management",
-    path: "/waste",
-    icon: Recycle,
-  },
-  {
-    label: "Blue Economy",
-    path: "/blue-economy",
-    icon: Waves,
-  },
-  {
-    label: "Analytics",
-    path: "/analytics",
-    icon: BarChart3,
-  },
-  {
-    label: "Reports",
-    path: "/reports",
-    icon: FileText,
-  },
-  {
-    label: "Settings",
-    path: "/settings",
-    icon: Settings,
-  },
-];
+const sectionLabels = {
+  core: "COMMAND",
+  intelligence: "INTELLIGENCE",
+  monitoring: "MONITORING",
+  data: "DATA & REPORTS",
+  platform: "PLATFORM",
+};
 
 export default function Sidebar({ onClose }: SidebarProps) {
   const { user } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
 
   const handleLogout = async () => {
     await signOut();
   };
 
+  const sections = [
+    "core",
+    "intelligence",
+    "monitoring",
+    "data",
+    "platform",
+  ] as const;
+
   return (
-    <aside className="smartblue-sidebar">
+    <aside
+      className={`smartblue-sidebar ${
+        collapsed ? "sidebar-collapsed" : ""
+      }`}
+    >
       <div className="sidebar-header">
-        <div className="sidebar-brand">
+        <NavLink
+          to="/dashboard"
+          className="sidebar-brand"
+          onClick={onClose}
+          title="SmartBlue Command Center"
+        >
           <div className="brand-mark">SB</div>
 
-          <div>
+          <div className="brand-copy">
             <strong>SmartBlue</strong>
-            <span>Smart City Intelligence</span>
+            <span>Environmental Intelligence</span>
           </div>
-        </div>
+        </NavLink>
 
         {onClose && (
           <button
@@ -98,6 +71,21 @@ export default function Sidebar({ onClose }: SidebarProps) {
         )}
       </div>
 
+      <button
+        type="button"
+        className="sidebar-collapse"
+        onClick={() => setCollapsed((value) => !value)}
+        aria-label={
+          collapsed ? "Expand sidebar" : "Collapse sidebar"
+        }
+      >
+        {collapsed ? (
+          <ChevronRight size={17} />
+        ) : (
+          <ChevronLeft size={17} />
+        )}
+      </button>
+
       <div className="sidebar-user">
         <div className="sidebar-avatar">
           {(user?.displayName || "U")
@@ -105,31 +93,56 @@ export default function Sidebar({ onClose }: SidebarProps) {
             .toUpperCase()}
         </div>
 
-        <div>
+        <div className="sidebar-user-copy">
           <strong>
             {user?.displayName || "SmartBlue User"}
           </strong>
 
-          <span>{user?.role || "citizen"}</span>
+          <span>
+            {user?.role || "environmental analyst"}
+          </span>
         </div>
       </div>
 
       <nav className="sidebar-nav">
-        {navigation.map((item) => {
-          const Icon = item.icon;
+        {sections.map((section) => {
+          const items = platformNavigation.filter(
+            (item) => item.section === section,
+          );
+
+          if (!items.length) return null;
 
           return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? "active" : ""}`
-              }
-            >
-              <Icon size={19} />
-              <span>{item.label}</span>
-            </NavLink>
+            <div className="sidebar-section" key={section}>
+              <span className="sidebar-section-label">
+                {sectionLabels[section]}
+              </span>
+
+              {items.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    onClick={onClose}
+                    title={
+                      collapsed
+                        ? `${item.label} — ${item.description}`
+                        : item.description
+                    }
+                    className={({ isActive }) =>
+                      `sidebar-link ${
+                        isActive ? "active" : ""
+                      }`
+                    }
+                  >
+                    <Icon size={18} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
           );
         })}
       </nav>
@@ -139,12 +152,13 @@ export default function Sidebar({ onClose }: SidebarProps) {
           type="button"
           className="sidebar-logout"
           onClick={handleLogout}
+          title={collapsed ? "Sign out" : undefined}
         >
           <LogOut size={18} />
           <span>Sign Out</span>
         </button>
 
-        <small>SmartBlue v1.0</small>
+        <small>SMARTBLUE · V1.0</small>
       </div>
     </aside>
   );
