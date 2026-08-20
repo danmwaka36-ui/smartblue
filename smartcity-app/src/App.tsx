@@ -40,19 +40,24 @@ import Register from "./pages/auth/Register";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import VerifyEmail from "./pages/auth/VerifyEmail";
 
+
 function App() {
+
   return (
+
     <BrowserRouter>
+
       <AuthProvider>
+
         <Routes>
+
 
           {/* =========================================
               SMARTBLUE PUBLIC WEBSITE
           ========================================= */}
 
-          <Route
-            element={<PublicLayout />}
-          >
+          <Route element={<PublicLayout />}>
+
             <Route
               path="/"
               element={<Home />}
@@ -98,9 +103,8 @@ function App() {
               element={<Contact />}
             />
 
-            {/* =====================================
-                SMARTBLUE SOLUTION PAGES
-            ===================================== */}
+
+            {/* SOLUTION PAGES */}
 
             <Route
               path="/solutions/smartdrain"
@@ -119,19 +123,20 @@ function App() {
 
             <Route
               path="/solutions/climate-intelligence"
-              element={
-                <ClimateIntelligence />
-              }
+              element={<ClimateIntelligence />}
             />
 
             <Route
               path="/solutions/gis"
               element={<GIS />}
             />
+
           </Route>
 
+
+
           {/* =========================================
-              SMARTBLUE AUTHENTICATION
+              AUTHENTICATION
           ========================================= */}
 
           <Route
@@ -154,54 +159,123 @@ function App() {
             element={<VerifyEmail />}
           />
 
+
+
           {/* =========================================
-              SMARTBLUE PLATFORM
+              SMARTBLUE COMMAND PLATFORM
           ========================================= */}
 
+
           <Route
+
             path="/dashboard"
+
             element={
               <ProtectedRoute>
+
                 <AppLayout />
+
               </ProtectedRoute>
             }
+
           >
+
             <Route
               index
               element={<Dashboard />}
             />
 
-            <Route path="/gis" element={<Workspace />} />
-            <Route path="/ai" element={<Workspace />} />
-            <Route path="/alerts" element={<Workspace />} />
-            <Route path="/smartdrain" element={<Workspace />} />
-            <Route path="/smartbins" element={<Workspace />} />
-            <Route path="/biodiversity" element={<Workspace />} />
-            <Route path="/blue-economy" element={<Workspace />} />
-            <Route path="/devices" element={<Workspace />} />
-            <Route path="/analytics" element={<Workspace />} />
-            <Route path="/reports" element={<Workspace />} />
-            <Route path="/settings" element={<Workspace />} />
+
+            {/* CHILD ROUTES - NO LEADING SLASH */}
+
+            <Route
+              path="gis"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="ai"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="alerts"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="smartdrain"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="smartbins"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="biodiversity"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="blue-economy"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="devices"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="analytics"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="reports"
+              element={<Workspace />}
+            />
+
+            <Route
+              path="settings"
+              element={<Workspace />}
+            />
+
+
           </Route>
+
+
+
 
           {/* =========================================
               FALLBACK
           ========================================= */}
 
           <Route
+
             path="*"
+
             element={
               <Navigate
                 to="/"
                 replace
               />
             }
+
           />
 
+
         </Routes>
+
       </AuthProvider>
+
     </BrowserRouter>
+
   );
+
 }
+
 
 export default App;
